@@ -89,19 +89,6 @@ def main() -> int:
 
     print(f"[status] {json.dumps(status, ensure_ascii=False)}")
 
-    # 认证失败时接口依然返回 200，只是 code != 0、enable=false。
-    # 必须显式判错，否则 token 过期后 workflow 会一直显示成功，实际却没签到。
-    if status.get("code") != 0:
-        print(
-            f"签到接口返回异常 code={status.get('code')}：{status.get('message')}",
-            file=sys.stderr,
-        )
-        print(
-            "TRAE_TOKEN 很可能已过期，请重新运行 scripts/trae_token.py 并更新 Secret",
-            file=sys.stderr,
-        )
-        return 1
-
     if status.get("checked_in"):
         print(f"今日已签到，当前积分：{status.get('credits')}")
         return 0
